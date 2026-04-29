@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>戦国武将英検</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a1a">
+    <!-- Google Fonts for Premium Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-container">
+                <img src="icon.png" alt="戦国武将英検アイコン" class="title-icon">
+                <h1>戦国武将英検</h1>
+                <p class="subtitle">英検4級対策・出陣の刻</p>
+            </div>
+            <div class="menu-buttons">
+                <button id="btn-start" class="btn primary">通常出陣（10問）</button>
+                <button id="btn-vocab-mode" class="btn secondary">単語帳から出陣</button>
+                <button id="btn-vocab-book" class="btn text">単語帳を見る</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <header>
+                <button id="btn-quit-quiz" class="btn-icon">戻る</button>
+                <div class="progress-container">
+                    <span id="question-counter">第 1 問 / 全 10 問</span>
+                    <div class="progress-bar">
+                        <div id="progress" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="question-container">
+                <div id="question-text" class="question-text">
+                    <!-- Question will appear here -->
+                </div>
+            </div>
+
+            <div id="options-container" class="options-container">
+                <!-- Options will appear here -->
+            </div>
+        </div>
+
+        <!-- Explanation Screen -->
+        <div id="explanation-screen" class="screen">
+            <div class="explanation-container">
+                <h2 id="result-title" class="result-correct">正解！</h2>
+                
+                <div class="sentence-translation">
+                    <p id="original-sentence" class="en-sentence"></p>
+                    <p id="translated-sentence" class="ja-sentence"></p>
+                </div>
+
+                <div class="explanation-box">
+                    <h3>解説</h3>
+                    <p id="explanation-text"></p>
+                    <div id="options-translation" class="options-translation">
+                        <!-- Option translations -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-save-vocab" class="btn outline">単語帳に保存</button>
+                    <button id="btn-next-question" class="btn primary">次の問題へ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-summary">
+                <h2>戦果報告</h2>
+                <div class="score-display">
+                    <span id="final-score">8</span> / <span id="total-score">10</span>
+                </div>
+                <p id="result-message">見事な戦いぶりじゃ！</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="btn-return-home" class="btn primary">本陣へ戻る</button>
+            </div>
+        </div>
+
+        <!-- Vocabulary Book Screen -->
+        <div id="vocab-book-screen" class="screen">
+            <header>
+                <button id="btn-back-home" class="btn-icon">戻る</button>
+                <h2>単語帳</h2>
+            </header>
+            <div class="vocab-list-container">
+                <p id="empty-vocab-msg" class="empty-msg">保存された記録はありませぬ。</p>
+                <ul id="vocab-list" class="vocab-list">
+                    <!-- Vocab items will appear here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">保存しました</div>
+
+    <script src="vocab_data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

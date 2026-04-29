@@ -1,0 +1,16 @@
+{
+  "name": "戦国武将英検",
+  "short_name": "戦国英検",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#8b0000",
+  "description": "戦国武将をテーマにした英検4級対策単語クイズアプリ",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}
